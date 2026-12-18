@@ -1,7 +1,4 @@
 # CBE public directory specification
-
-**Phase 1 · Proposed contract v1.0 · For QualityWorks and the Center for Black Excellence**
-
 A family should be able to find a program, compare dates, cost and location, and reach the right signup page without creating a child profile. Staff should be able to update one program without retyping the organization or changing past sessions.
 
 Start with [the next demo](docs/next-demo.md). It describes what CBE should see and what QualityWorks should bring. The [data rules](docs/directory.md) and [OpenAPI contract](openapi/directory.json) describe the proposed interface. QualityWorks can keep its existing application and choose how to store the public records.
