@@ -1,0 +1,190 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CBE public directory",
+    "version": "1.0.0",
+    "description": "Proposed read-only interface. Internal listing reviews and private application routes are intentionally excluded."
+  },
+  "paths": {
+    "/v1/directory/export": {
+      "get": {
+        "operationId": "getDirectory",
+        "summary": "Download one complete public snapshot",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public records only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/directory.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Do not echo values."
+          }
+        }
+      }
+    },
+    "/v1/directory/offerings": {
+      "get": {
+        "operationId": "findOfferings",
+        "summary": "Return all matching IDs, sorted by ID",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Match the organization and published titles, summaries and keywords. No saved queries.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "description": "Preferred display language. Return the actual language for each result.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "es",
+                "ar",
+                "am",
+                "fr",
+                "so"
+              ],
+              "default": "en"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "age",
+            "description": "Inclusive program age filter. Do not associate with a person.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "grade",
+            "description": "0 means kindergarten.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "area",
+            "description": "Service area or ancestor of a service area.",
+            "schema": {
+              "type": "string",
+              "pattern": "^AREA-[A-Z0-9]{1,32}$"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "description": "Language in which the activity is delivered.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "cost",
+            "description": "Published price type.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "free",
+                "paid",
+                "sliding_scale"
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "description": "Delivery mode.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_person",
+                "online",
+                "hybrid"
+              ]
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public records only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/results.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Do not echo values."
+          }
+        }
+      }
+    },
+    "/v1/directory/offerings/{id}": {
+      "get": {
+        "operationId": "getOffering",
+        "summary": "Read a published offering",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^L-[A-Z0-9]{1,32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public records only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/directory.schema.json#/$defs/offering"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Do not echo values."
+          },
+          "404": {
+            "description": "No active listing with this ID."
+          }
+        }
+      }
+    }
+  }
+}

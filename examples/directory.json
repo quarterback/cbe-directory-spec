@@ -1,0 +1,286 @@
+{
+  "version": "1.0",
+  "asOf": "2027-01-10",
+  "areas": [
+    {
+      "id": "AREA-MULT",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Multnomah County",
+      "kind": "county",
+      "parents": []
+    },
+    {
+      "id": "AREA-PDX",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Portland",
+      "kind": "city",
+      "parents": [
+        "AREA-MULT"
+      ]
+    },
+    {
+      "id": "AREA-WASH",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Washington County",
+      "kind": "county",
+      "parents": []
+    },
+    {
+      "id": "AREA-BVT",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Beaverton",
+      "kind": "city",
+      "parents": [
+        "AREA-WASH"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "LOC-1",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Sample library",
+      "address": "100 Example St, Portland, OR",
+      "areaIds": [
+        "AREA-PDX"
+      ]
+    },
+    {
+      "id": "LOC-2",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Sample center",
+      "address": "200 Example St, Beaverton, OR",
+      "areaIds": [
+        "AREA-BVT"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "ORG-101",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Example Learning Center",
+      "website": "https://example.org",
+      "contactUrl": "https://example.org/contact",
+      "serviceAreaIds": [
+        "AREA-PDX",
+        "AREA-BVT"
+      ]
+    },
+    {
+      "id": "ORG-102",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "name": "Example Aid Network",
+      "website": "https://example.com",
+      "contactUrl": "https://example.com/contact",
+      "serviceAreaIds": []
+    }
+  ],
+  "programs": [
+    {
+      "id": "PROG-1",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "organizationId": "ORG-101",
+      "translations": {
+        "en": {
+          "title": "Reading Buddies",
+          "summary": "Practice reading with a tutor.",
+          "keywords": [
+            "tutoring",
+            "literacy"
+          ],
+          "reviewedOn": "2027-01-01"
+        },
+        "es": {
+          "title": "Compañeros de lectura",
+          "summary": "Practique la lectura con un tutor.",
+          "keywords": [
+            "tutoría"
+          ],
+          "reviewedOn": "2027-01-01"
+        }
+      }
+    },
+    {
+      "id": "PROG-2",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "organizationId": "ORG-102",
+      "translations": {
+        "en": {
+          "title": "Scholarship Night",
+          "summary": "Get help with financial aid forms.",
+          "keywords": [
+            "scholarships"
+          ],
+          "reviewedOn": "2027-01-01"
+        },
+        "es": {
+          "title": "Noche de becas",
+          "summary": "Reciba ayuda con los formularios de ayuda financiera.",
+          "keywords": [
+            "beca"
+          ],
+          "reviewedOn": "2027-01-01"
+        }
+      }
+    },
+    {
+      "id": "PROG-3",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "organizationId": "ORG-101",
+      "translations": {
+        "en": {
+          "title": "Robotics club",
+          "summary": "Build and program a robot.",
+          "keywords": [
+            "coding"
+          ],
+          "reviewedOn": "2027-01-01"
+        }
+      }
+    }
+  ],
+  "offerings": [
+    {
+      "id": "L-101",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "programId": "PROG-1",
+      "delivery": "in_person",
+      "locationIds": [
+        "LOC-1"
+      ],
+      "serviceAreaIds": [
+        "AREA-PDX"
+      ],
+      "languages": [
+        "en",
+        "es"
+      ],
+      "eligibility": {
+        "minAge": 5,
+        "maxAge": 9,
+        "minGrade": 0,
+        "maxGrade": 3
+      },
+      "startsOn": "2027-03-01",
+      "endsOn": "2027-05-31",
+      "schedule": "Tuesdays 4–5 p.m. Pacific",
+      "availability": "open",
+      "cost": "free",
+      "costDetails": "Free",
+      "signupUrl": "https://example.org/apply/L-101",
+      "verifiedOn": "2027-01-01",
+      "reviewDueOn": "2027-04-01"
+    },
+    {
+      "id": "L-102",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "programId": "PROG-1",
+      "delivery": "in_person",
+      "locationIds": [
+        "LOC-2"
+      ],
+      "serviceAreaIds": [
+        "AREA-BVT"
+      ],
+      "languages": [
+        "en"
+      ],
+      "eligibility": {
+        "minAge": 5,
+        "maxAge": 9,
+        "minGrade": 0,
+        "maxGrade": 3
+      },
+      "startsOn": "2027-06-01",
+      "endsOn": "2027-08-30",
+      "schedule": "Tuesdays 4–5 p.m. Pacific",
+      "availability": "waitlist",
+      "cost": "free",
+      "costDetails": "Free",
+      "signupUrl": "https://example.org/apply/L-102",
+      "verifiedOn": "2027-01-01",
+      "reviewDueOn": "2027-04-01"
+    },
+    {
+      "id": "L-103",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "programId": "PROG-2",
+      "delivery": "online",
+      "locationIds": [],
+      "serviceAreaIds": [],
+      "languages": [
+        "en",
+        "es"
+      ],
+      "eligibility": {
+        "minAge": 16,
+        "maxAge": null,
+        "minGrade": null,
+        "maxGrade": null
+      },
+      "startsOn": "2027-04-01",
+      "endsOn": "2027-04-01",
+      "schedule": "6–7 p.m. Pacific",
+      "availability": "open",
+      "cost": "free",
+      "costDetails": "Free",
+      "signupUrl": "https://example.com/aid",
+      "verifiedOn": "2027-01-01",
+      "reviewDueOn": "2027-04-01"
+    },
+    {
+      "id": "L-104",
+      "revision": 1,
+      "updatedOn": "2027-01-01",
+      "programId": "PROG-3",
+      "delivery": "hybrid",
+      "locationIds": [
+        "LOC-1",
+        "LOC-2"
+      ],
+      "serviceAreaIds": [
+        "AREA-PDX",
+        "AREA-BVT"
+      ],
+      "languages": [
+        "en"
+      ],
+      "eligibility": {
+        "minAge": 8,
+        "maxAge": 12,
+        "minGrade": 3,
+        "maxGrade": 6
+      },
+      "startsOn": "2027-03-01",
+      "endsOn": "2027-05-31",
+      "schedule": "Tuesdays 4–5 p.m. Pacific",
+      "availability": "open",
+      "cost": "paid",
+      "costDetails": "$15 per session",
+      "signupUrl": "https://example.org/apply/L-104",
+      "verifiedOn": "2027-01-01",
+      "reviewDueOn": "2027-04-01"
+    }
+  ],
+  "retired": [
+    {
+      "id": "L-099",
+      "removedOn": "2026-12-20"
+    }
+  ]
+}

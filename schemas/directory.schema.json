@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CBE public directory snapshot v1",
+  "$defs": {
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^AREA-[A-Z0-9]{1,32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "city",
+            "county",
+            "region"
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AREA-[A-Z0-9]{1,32}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "updatedOn",
+        "name",
+        "kind",
+        "parents"
+      ]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^LOC-[A-Z0-9]{1,32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "\\S"
+        },
+        "areaIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AREA-[A-Z0-9]{1,32}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "updatedOn",
+        "name",
+        "address",
+        "areaIds"
+      ]
+    },
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9]{1,32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "website": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$"
+        },
+        "serviceAreaIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AREA-[A-Z0-9]{1,32}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "contactUrl": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "updatedOn",
+        "name",
+        "website",
+        "serviceAreaIds",
+        "contactUrl"
+      ]
+    },
+    "translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "\\S"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "reviewedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "keywords",
+        "reviewedOn"
+      ]
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PROG-[A-Z0-9]{1,32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9]{1,32}$"
+        },
+        "translations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "en": {
+              "$ref": "#/$defs/translation"
+            },
+            "es": {
+              "$ref": "#/$defs/translation"
+            },
+            "ar": {
+              "$ref": "#/$defs/translation"
+            },
+            "am": {
+              "$ref": "#/$defs/translation"
+            },
+            "fr": {
+              "$ref": "#/$defs/translation"
+            },
+            "so": {
+              "$ref": "#/$defs/translation"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "updatedOn",
+        "organizationId",
+        "translations"
+      ]
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minAge": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxAge": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minGrade": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxGrade": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "minAge",
+        "maxAge",
+        "minGrade",
+        "maxGrade"
+      ]
+    },
+    "offering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^L-[A-Z0-9]{1,32}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "programId": {
+          "type": "string",
+          "pattern": "^PROG-[A-Z0-9]{1,32}$"
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "in_person",
+            "online",
+            "hybrid"
+          ]
+        },
+        "locationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^LOC-[A-Z0-9]{1,32}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "serviceAreaIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AREA-[A-Z0-9]{1,32}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "eligibility": {
+          "$ref": "#/$defs/eligibility"
+        },
+        "startsOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "endsOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "availability": {
+          "type": "string",
+          "enum": [
+            "open",
+            "full",
+            "waitlist",
+            "closed"
+          ]
+        },
+        "cost": {
+          "type": "string",
+          "enum": [
+            "free",
+            "paid",
+            "sliding_scale"
+          ]
+        },
+        "costDetails": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "signupUrl": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$"
+        },
+        "verifiedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "reviewDueOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "updatedOn",
+        "programId",
+        "delivery",
+        "locationIds",
+        "serviceAreaIds",
+        "languages",
+        "eligibility",
+        "startsOn",
+        "endsOn",
+        "schedule",
+        "availability",
+        "cost",
+        "costDetails",
+        "signupUrl",
+        "verifiedOn",
+        "reviewDueOn"
+      ]
+    },
+    "retired": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(ORG|PROG|AREA|LOC|L)-[A-Z0-9]{1,32}$"
+        },
+        "removedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "id",
+        "removedOn"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/area"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/location"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/organization"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/program"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "offerings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offering"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "retired": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/retired"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "asOf",
+    "areas",
+    "locations",
+    "organizations",
+    "programs",
+    "offerings",
+    "retired"
+  ]
+}

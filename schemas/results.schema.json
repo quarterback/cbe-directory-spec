@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "pattern": "^L-[A-Z0-9]{1,32}$"
+          },
+          "contentLanguage": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "ar",
+              "am",
+              "fr",
+              "so"
+            ]
+          }
+        },
+        "required": [
+          "offeringId",
+          "contentLanguage"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "results"
+  ]
+}

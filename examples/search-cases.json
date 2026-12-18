@@ -1,0 +1,262 @@
+[
+  {
+    "id": "catalog",
+    "query": {},
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-103",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-104",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tutor-age-eight",
+    "query": {
+      "q": "tutoring",
+      "age": 8
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "age-seven",
+    "query": {
+      "age": 7
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "portland-county",
+    "query": {
+      "area": "AREA-MULT",
+      "q": "tutoring"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "beaverton-county",
+    "query": {
+      "area": "AREA-WASH"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-104",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "spanish-title",
+    "query": {
+      "lang": "es",
+      "q": "becas"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-103",
+          "contentLanguage": "es"
+        }
+      ]
+    }
+  },
+  {
+    "id": "english-on-spanish",
+    "query": {
+      "lang": "es",
+      "q": "scholarship"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-103",
+          "contentLanguage": "es"
+        }
+      ]
+    }
+  },
+  {
+    "id": "accents",
+    "query": {
+      "lang": "es",
+      "q": "TUTORIA"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "es"
+        },
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "es"
+        }
+      ]
+    }
+  },
+  {
+    "id": "language-of-service",
+    "query": {
+      "language": "es",
+      "q": "reading"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "language-fallback",
+    "query": {
+      "q": "robot",
+      "lang": "so"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-104",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "delivery",
+    "query": {
+      "delivery": "online"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-103",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "combined",
+    "query": {
+      "age": 9,
+      "grade": 3,
+      "area": "AREA-PDX",
+      "cost": "free"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "older-grade",
+    "query": {
+      "grade": 4,
+      "q": "reading"
+    },
+    "expected": {
+      "results": []
+    }
+  },
+  {
+    "id": "age-limit",
+    "query": {
+      "age": 10,
+      "q": "tutoring"
+    },
+    "expected": {
+      "results": []
+    }
+  },
+  {
+    "id": "organization",
+    "query": {
+      "q": "example learning"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-101",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-102",
+          "contentLanguage": "en"
+        },
+        {
+          "offeringId": "L-104",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  },
+  {
+    "id": "paid",
+    "query": {
+      "cost": "paid"
+    },
+    "expected": {
+      "results": [
+        {
+          "offeringId": "L-104",
+          "contentLanguage": "en"
+        }
+      ]
+    }
+  }
+]

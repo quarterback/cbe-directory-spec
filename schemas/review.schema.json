@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CBE directory review pilot",
+  "type": "object",
+  "required": ["kind", "partner", "listing", "cycle"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "const": "listing.review_due" },
+    "partner": { "type": "string" },
+    "listing": { "type": "string" },
+    "cycle": { "const": "2027-spring" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "partner": { "const": "ORG-017" },
+        "listing": { "const": "L-017" }
+      }
+    },
+    {
+      "properties": {
+        "partner": { "const": "ORG-022" },
+        "listing": { "const": "L-022" }
+      }
+    }
+  ]
+}
